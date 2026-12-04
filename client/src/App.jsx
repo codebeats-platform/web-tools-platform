@@ -1,32 +1,88 @@
-import { useEffect, useState } from 'react';
+import { BrowserRouter, Routes, Route, NavLink, Link } from "react-router-dom";
+import Home from "./pages/Home";
+import Tool1 from "./pages/Tool1";
+import Tool2 from "./pages/Tool2";
+import Invitation from "./pages/Invitation";
+
+function MainLayout({ children }) {
+  return (
+    <div className="min-h-screen flex flex-col">
+      <header className="z-30 mt-4 w-full">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="flex h-14 items-center justify-between rounded-2xl border border-gray-800 bg-gray-900/90 px-4">
+            <Link to="/" className="inline-flex items-center gap-2 font-semibold text-white">
+              <img src="/images/logo.svg" alt="Logo" width="32" height="32" />
+              <span>Open PRO</span>
+            </Link>
+
+            <nav className="flex items-center gap-5 text-sm text-gray-300">
+              <NavLink
+                to="/"
+                className={({ isActive }) =>
+                  isActive
+                    ? "rounded-lg bg-indigo-600 px-3.5 py-1.5 font-medium text-white hover:bg-indigo-500"
+                    : "rounded-lg border border-gray-700 bg-gray-800 px-3.5 py-1.5 font-medium text-gray-300 hover:bg-gray-700"
+                }
+              >
+                Home
+              </NavLink>
+
+              <NavLink
+                to="/tool1"
+                className={({ isActive }) =>
+                  isActive
+                    ? "rounded-lg bg-indigo-600 px-3.5 py-1.5 font-medium text-white hover:bg-indigo-500"
+                    : "rounded-lg border border-gray-700 bg-gray-800 px-3.5 py-1.5 font-medium text-gray-300 hover:bg-gray-700"
+                }
+              >
+                Tool1
+              </NavLink>
+
+              <NavLink
+                to="/tool2"
+                className={({ isActive }) =>
+                  isActive
+                    ? "rounded-lg bg-indigo-600 px-3.5 py-1.5 font-medium text-white hover:bg-indigo-500"
+                    : "rounded-lg border border-gray-700 bg-gray-800 px-3.5 py-1.5 font-medium text-gray-300 hover:bg-gray-700"
+                }
+              >
+                Tool2
+              </NavLink>
+            </nav>
+          </div>
+        </div>
+      </header>
+
+      <main className="flex-1">{children}</main>
+
+      <footer className="border-t border-gray-800/80 py-10">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6 text-sm text-indigo-200/65">
+          <div className="flex items-center gap-2">
+            <img src="/images/logo.svg" alt="Logo" width="24" height="24" />
+            <span>© Cruip.com</span>
+          </div>
+          <div className="flex gap-6">
+            <Link to="/" className="hover:text-indigo-400">Home</Link>
+            <Link to="/tool1" className="hover:text-indigo-400">Tool1</Link>
+            <Link to="/tool2" className="hover:text-indigo-400">Tool2</Link>
+          </div>
+        </div>
+      </footer>
+      
+    </div>
+  );
+}
 
 function App() {
-  const [statusMessage, setStatusMessage] = useState('Loading...');
-  const [error, setError] = useState(null);
-
-  useEffect(() => {
-    // Fetch data from the Node.js backend API
-    fetch('http://localhost:5000/api/status')
-      .then((res) => {
-        if (!res.ok) {
-          throw new Error('Failed to connect to server');
-        }
-        return res.json();
-      })
-      .then((data) => {
-        setStatusMessage(data.message);
-      })
-      .catch((err) => {
-        setError(err.message);
-        setStatusMessage('');
-      });
-  }, []);
-
   return (
-    <main>
-      <h1>React + Node.js Connection</h1>
-      {error ? <p>Error: {error}</p> : <p>{statusMessage}</p>}
-    </main>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<MainLayout><Home /></MainLayout>} />
+        <Route path="/tool1" element={<MainLayout><Tool1 /></MainLayout>} />
+        <Route path="/tool2" element={<MainLayout><Tool2 /></MainLayout>} />
+        <Route path="/invitations/:name" element={<Invitation />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 
