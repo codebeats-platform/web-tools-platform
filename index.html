@@ -2,13 +2,13 @@
 <html lang="en">
   <head>
     <script>
-    (function () {
-    var redirect = sessionStorage.getItem("redirect");
-    if (redirect) {
-      sessionStorage.removeItem("redirect");
-      history.replaceState(null, null, redirect);
-    }
-    })();
+      (function () {
+        var redirect = sessionStorage.getItem("gh_redirect");
+        if (redirect) {
+          sessionStorage.removeItem("gh_redirect");
+          window.history.replaceState(null, "", redirect);
+        }
+      })();
     </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
