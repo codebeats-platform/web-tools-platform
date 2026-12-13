@@ -8,10 +8,10 @@ function MainLayout({ children }) {
   return (
     <div className="min-h-screen flex flex-col">
       <header className="z-30 mt-4 w-full">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        {/* <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="flex h-14 items-center justify-between rounded-2xl border border-gray-800 bg-gray-900/90 px-4">
             <Link to="/" className="inline-flex items-center gap-2 font-semibold text-white">
-              <img src="/images/logo.svg" alt="Logo" width="32" height="32" />
+              <img src="/images/logo.png" alt="Logo" width="32" height="32" />
               <span>Open PRO</span>
             </Link>
 
@@ -50,22 +50,23 @@ function MainLayout({ children }) {
               </NavLink>
             </nav>
           </div>
-        </div>
+        </div> */}
       </header>
 
       <main className="flex-1">{children}</main>
 
-      <footer className="border-t border-gray-800/80 py-10">
+      {/* Footer */}
+      <footer className="relative z-10 border-t border-gray-800/80 bg-gray-950 py-10">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6 text-sm text-indigo-200/65">
           <div className="flex items-center gap-2">
-            <img src="/images/logo.svg" alt="Logo" width="24" height="24" />
-            <span>© Cruip.com</span>
+            <img src="/images/logo.png" alt="Logo" width="24" height="24" />
+            <span>CodeBeats &#169;</span>
           </div>
-          <div className="flex gap-6">
-            <Link to="/" className="hover:text-indigo-400">Home</Link>
-            <Link to="/tool1" className="hover:text-indigo-400">Tool1</Link>
-            <Link to="/tool2" className="hover:text-indigo-400">Tool2</Link>
-          </div>
+          {/* <div className="flex gap-6">
+            <a href="#study" className="hover:text-indigo-400">Study</a>
+            <a href="#work" className="hover:text-indigo-400">Work</a>
+            <a href="#life" className="hover:text-indigo-400">Life</a>
+          </div> */}
         </div>
       </footer>
       
