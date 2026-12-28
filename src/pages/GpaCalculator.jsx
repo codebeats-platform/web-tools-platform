@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import "./gpa.css";
 
@@ -20,6 +20,9 @@ const GRADES = [
 const pointsFor = (label) => GRADES.find((g) => g.label === label)?.points ?? 0;
 
 export default function GpaCalculator() {
+  useEffect(() => {
+    document.title = "GPA Calculator | CodeBeats Tools";
+  }, []);
   const nextId = useRef(4);
   const [courses, setCourses] = useState([
     { id: 1, name: "", credits: "", grade: "A" },
@@ -73,7 +76,7 @@ export default function GpaCalculator() {
 
       <nav className="gp-bar" aria-label="Primary">
         <Link to="/">← All tools</Link>
-        <Link to="/gpa-calculator" className="on" aria-current="page">GPA</Link>
+        <Link to="/gpacalculator" className="on" aria-current="page">GPA</Link>
       </nav>
 
       <div className="gp-wrap">
