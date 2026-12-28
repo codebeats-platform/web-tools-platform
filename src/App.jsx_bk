@@ -1,36 +1,26 @@
-import { useEffect, useState } from 'react';
+import { BrowserRouter, Routes, Route, NavLink, Link } from "react-router-dom";
+import Home from "./pages/Home";
+import Tool1 from "./pages/Tool1";
+import Tool2 from "./pages/Tool2";
+
+function MainLayout({ children }) {
+  return (
+    <div className="min-h-screen flex flex-col">
+      <main className="flex-1">{children}</main>
+    </div>
+  );
+}
 
 function App() {
-  const [statusMessage, setStatusMessage] = useState('Loading...');
-  const [error, setError] = useState(null);
-
-  useEffect(() => {
-    // Fetch data from the Node.js backend API
-    fetch('http://localhost:5000/api/status')
-      .then((res) => {
-        if (!res.ok) {
-          throw new Error('Failed to connect to server');
-        }
-        return res.json();
-      })
-      .then((data) => {
-        setStatusMessage(data.message);
-      })
-      .catch((err) => {
-        setError(err.message);
-        setStatusMessage('');
-      });
-  }, []);
-
   return (
-    <main>
-      <h1>React + Node.js Connection</h1>
-      {error ? <p>Error: {error}</p> : <p>{statusMessage}</p>}
-    </main>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<MainLayout><Home /></MainLayout>} />
+        <Route path="/tool1" element={<MainLayout><Tool1 /></MainLayout>} />
+        <Route path="/tool2" element={<MainLayout><Tool2 /></MainLayout>} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 
 export default App;
-
-
-
