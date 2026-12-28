@@ -1,30 +1,19 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <script>
-      (function () {
-        var redirect = sessionStorage.getItem("gh_redirect");
-        if (redirect) {
-          sessionStorage.removeItem("gh_redirect");
-          window.history.replaceState(null, "", redirect);
-        }
-      })();
-    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/png" href="/images/favicon.png" />
-    <title>CodeBeats Tools</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-      body {
-        background-color: #030712;
-        color: #f3f4f6;
-        font-family: system-ui, -apple-system, sans-serif;
-      }
-    </style>
+    <title>Redirecting...</title>
+    <script>
+      (function () {
+        var target =
+          window.location.pathname +
+          window.location.search +
+          window.location.hash;
+        sessionStorage.setItem("gh_redirect", target);
+        window.location.replace("/");
+      })();
+    </script>
   </head>
-  <body class="min-h-screen flex flex-col bg-gray-950 text-gray-200 antialiased">
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+  <body></body>
 </html>
