@@ -151,7 +151,6 @@ function Home() {
 
       <header className="hm-hero">
         <div className="hm-hero-inner">
-          <p className="hm-kicker rise d1">Browser tools</p>
           <h1 className="hm-title rise d2">
             Fast browser tools for <em>study, work,</em> and daily life
           </h1>
@@ -169,7 +168,20 @@ function Home() {
         {sections.map((s) => (
           <ToolSection key={s.id} {...s} />
         ))}
-        <footer className="hm-foot">9 TOOLS · STUDY · WORK · LIFE</footer>
+        {/* Footer */}
+        <footer className="relative z-10 border-t border-gray-800/80 bg-gray-950 py-10">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6 text-sm text-indigo-200/65">
+          <div className="flex items-center gap-2">
+            <img src="/images/logo.png" alt="Logo" width="24" height="24" />
+            <span>CodeBeats &#169;</span>
+          </div>
+          <div className="flex gap-6">
+            <a href="#study" className="hover:text-indigo-400">Study</a>
+            <a href="#work" className="hover:text-indigo-400">Work</a>
+            <a href="#life" className="hover:text-indigo-400">Life</a>
+          </div>
+        </div>
+      </footer>
       </main>
     </div>
   );
