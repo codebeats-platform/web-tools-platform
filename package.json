@@ -6,7 +6,7 @@
   "homepage": "https://codebeats.app",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/generate-static-pages.mjs",
     "lint": "oxlint",
     "preview": "vite preview",
     "start": "vite --host",
