@@ -1,0 +1,4 @@
+{
+  "redirects": [{ "source": "/gpa-calculator", "destination": "/gpacalculator", "permanent": true }],
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+}

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import usePageMeta from "../usePageMeta";
 import "./home.css";
 
 const studyTools = [
@@ -90,9 +91,15 @@ function ToolSection({ id, num, label, title, description, tools }) {
 }
 
 function Home() {
+    usePageMeta({
+    title: "CodeBeats Tools | Free Browser Tools for Study, Work, and Life",
+    description:
+      "Fast browser tools for study, work, and daily life, including a GPA calculator.",
+    path: "/",
+  });
   const coverRef = useRef(null);
   const [active, setActive] = useState("");
-
+  
   /* Scroll-linked cover fade: writes CSS variables directly (no React re-render). */
   useEffect(() => {
     const el = coverRef.current;
@@ -135,6 +142,7 @@ function Home() {
   }, []);
 
   return (
+    
     <div className="hm">
       {/* Gradually fading logoCover backdrop (non-blocking) */}
       <div ref={coverRef} className="hm-cover" aria-hidden="true">
@@ -186,5 +194,6 @@ function Home() {
     </div>
   );
 }
+
 
 export default Home;

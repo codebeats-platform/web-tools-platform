@@ -17,6 +17,7 @@ function App() {
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/gpa-calculator" element={<Navigate to="/gpacalculator" replace />} />
         <Route path="/gpacalculator" element={<GpaCalculator />} />
         {/* Add future tools here, e.g. /pomodoro-timer */}
         <Route path="*" element={<Navigate to="/" replace />} />
