@@ -92,9 +92,9 @@ function ToolSection({ id, num, label, title, description, tools }) {
 
 function Home() {
     usePageMeta({
-    title: "CodeBeats Tools | Free Browser Tools for Study, Work, and Life",
+    title: "CodeBeats Tools",
     description:
-      "Fast browser tools for study, work, and daily life, including a GPA calculator.",
+      "Free Browser Tools for Study, Work, and Daily Life.",
     path: "/",
   });
   const coverRef = useRef(null);
