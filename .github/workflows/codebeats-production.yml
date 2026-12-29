@@ -1,0 +1,134 @@
+
+name: CodeBeats Production Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: 'Type DEPLOY to confirm'
+        required: true
+        type: string
+      previous_release:
+        description: 'Current gh-pages commit SHA'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: codebeats-production
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: >
+      github.ref == 'refs/heads/main' &&
+      github.actor == 'MOHAMMAD-QATANANI' &&
+      github.triggering_actor == 'MOHAMMAD-QATANANI' &&
+      inputs.confirmation == 'DEPLOY'
+
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build production
+        run: npm run build
+
+      - name: Verify production files
+        run: |
+          set -euo pipefail
+
+          test -s dist/index.html
+          test -s dist/gpacalculator/index.html
+          test -s dist/pomodorotimer/index.html
+          test -s dist/robots.txt
+          test -s dist/sitemap.xml
+          test -s dist/CNAME
+
+          grep -Fx 'www.codebeats.app' dist/CNAME
+
+          touch dist/.nojekyll
+
+          echo "PRODUCTION BUILD: PASS"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: production-release
+          path: dist/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: published
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: production-release
+          path: release
+
+      - name: Verify and publish release
+        env:
+          EXPECTED_RELEASE: ${{ inputs.previous_release }}
+        run: |
+          set -euo pipefail
+
+          CURRENT=$(git -C published rev-parse HEAD)
+
+          if [ "$CURRENT" != "$EXPECTED_RELEASE" ]; then
+            echo "STOP: Production branch has changed"
+            exit 1
+          fi
+
+          echo "ROLLBACK COMMIT: $CURRENT"
+
+          rsync -a --delete \
+            --exclude='/.git' \
+            --exclude='/.github' \
+            --exclude='/.gitignore' \
+            --exclude='/.oxlintrc.json' \
+            release/ published/
+
+          cd published
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -A
+
+          if git diff --cached --quiet; then
+            echo "PRODUCTION UNCHANGED"
+            exit 0
+          fi
+
+          git commit -m "deploy: CodeBeats production ${GITHUB_SHA}"
+          git push origin HEAD:gh-pages
+
+          echo "PRODUCTION BRANCH UPDATED"
