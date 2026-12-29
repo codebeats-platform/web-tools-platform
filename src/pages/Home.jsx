@@ -5,8 +5,8 @@ import "./home.css";
 
 const studyTools = [
   { title: "GPA Calculator", description: "Calculate semester and cumulative GPA quickly in your browser.", to: "/gpacalculator" },
-  { title: "Pomodoro Timer", description: "Stay focused during study sessions with structured work and break intervals.", to: "/pomodoro-timer" },
-  { title: "Citation Formatter", description: "Format references cleanly for assignments and academic notes.", to: "/citation-formatter" },
+  { title: "Pomodoro Timer", description: "Stay focused during study sessions with structured work and break intervals.", to: "/pomodorotimer" },
+  { title: "Citation Formatter", description: "Format references cleanly for assignments and academic notes.", to: "/citationformatter" },
 ];
 
 const workTools = [

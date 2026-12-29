@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import Home from "./pages/Home";
 import GpaCalculator from "./pages/GpaCalculator";
+import PomodoroTimer from "./pages/PomodoroTimer";
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -17,9 +18,8 @@ function App() {
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/gpa-calculator" element={<Navigate to="/gpacalculator" replace />} />
         <Route path="/gpacalculator" element={<GpaCalculator />} />
-        {/* Add future tools here, e.g. /pomodoro-timer */}
+        <Route path="/pomodorotimer" element={<PomodoroTimer />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
